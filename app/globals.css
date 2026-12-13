@@ -1,0 +1,352 @@
+@import "tailwindcss";
+
+/* ——— Jarvis Web — iOS-ilhamlı premium koyu tema ——— */
+@theme {
+  /* yüzeyler — derin, lacivertimsi siyah */
+  --color-zemin: #050507;
+  --color-panel: #0c0c10;
+  --color-kart: #131318;
+  --color-kart2: #1a1a21;
+  --color-cizgi: rgba(255, 255, 255, 0.07);
+  --color-cizgi-kalem: rgba(255, 255, 255, 0.13);
+  --color-cam: #14141a;
+
+  /* metin */
+  --color-metin: #f2f2f5;
+  --color-ikincil: #9b9ba6;
+  --color-soluk: #71717d;
+
+  /* vurgular */
+  --color-aksiyon: #34d399;
+  --color-aksiyon-koyu: #10b981;
+  --color-amber: #fbbf24;
+  --color-hata: #f87171;
+  --color-bilgi: #60a5fa;
+  --color-mor: #a78bfa;
+
+  --font-sans: var(--font-inter), "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+
+  --radius-kart: 18px;
+  --shadow-kart: 0 1px 2px rgba(0, 0, 0, 0.5), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-yukselt: 0 2px 6px rgba(0, 0, 0, 0.5), 0 16px 48px rgba(0, 0, 0, 0.55);
+  --shadow-parmak: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+  /* iOS spring eğrileri */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-akici: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --animate-fade-up: fade-up 0.5s var(--ease-akici) both;
+  --animate-fade-in: fade-in 0.3s ease both;
+  --animate-nabiz: nabiz 2s ease-in-out infinite;
+  --animate-suruksu: suruksu 14s ease-in-out infinite alternate;
+  --animate-parilti: parilti 2.8s ease-in-out infinite;
+  --animate-buyu: buyu 0.45s var(--ease-spring) both;
+  --animate-kay-zemin: kay-zemin 0.6s var(--ease-spring) both;
+  --animate-nefes: nefes 5s ease-in-out infinite;
+  --animate-surgu: surgu 0.45s var(--ease-akici) both;
+
+  @keyframes surgu {
+    from { opacity: 0; transform: translateX(-10px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(14px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes nabiz {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+  /* ışık küreleri: yavaş sürüklenme */
+  @keyframes suruksu {
+    0% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(60px, -40px) scale(1.12); }
+    66% { transform: translate(-40px, 30px) scale(0.94); }
+    100% { transform: translate(30px, 20px) scale(1.05); }
+  }
+  /* shimmer — yükleme/boş durum parıltısı */
+  @keyframes parilti {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+  /* spring büyüyüş — kart/mesaj girişi */
+  @keyframes buyu {
+    from { opacity: 0; transform: scale(0.92) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  /* iOS kayan zemin — drawer/sayfa geçişleri */
+  @keyframes kay-zemin {
+    from { opacity: 0; transform: translateX(-24px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  /* neon nefes — aktif rozet/aksan ışıması */
+  @keyframes nefes {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    50% { box-shadow: 0 0 18px 2px color-mix(in srgb, var(--color-aksiyon) 35%, transparent); }
+  }
+}
+
+/* spring eğrileri — @theme dışında :root'ta; Tailwind bunları tree-shake etmesin */
+:root {
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-akici: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+html {
+  color-scheme: dark;
+}
+
+/* ——— açık tema: aynı yapı, aydınlık yüzeyler ——— */
+html[data-tema="acik"] {
+  color-scheme: light;
+  --color-zemin: #f4f4f6;
+  --color-panel: #ffffff;
+  --color-kart: #ffffff;
+  --color-kart2: #ececf0;
+  --color-cizgi: rgba(15, 15, 20, 0.08);
+  --color-cizgi-kalem: rgba(15, 15, 20, 0.16);
+  --color-cam: #ffffff;
+  --color-metin: #17171c;
+  --color-ikincil: #4b4b55;
+  --color-soluk: #75757f;
+  --shadow-kart: 0 1px 2px rgba(15, 15, 20, 0.06), 0 8px 24px rgba(15, 15, 20, 0.08);
+  --shadow-yukselt: 0 2px 6px rgba(15, 15, 20, 0.08), 0 16px 48px rgba(15, 15, 20, 0.12);
+  --shadow-parmak: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+html[data-tema="acik"] .cam-kalin {
+  background: #fbfbfd;
+}
+
+html[data-tema="acik"] .ışık-küre-a {
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-aksiyon) 10%, transparent), transparent 70%);
+}
+html[data-tema="acik"] .ışık-küre-b {
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.06), transparent 70%);
+}
+html[data-tema="acik"] .ışık-küre-c {
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.05), transparent 70%);
+}
+
+html[data-tema="acik"] ::-webkit-scrollbar-thumb {
+  background: rgba(15, 15, 20, 0.18);
+  background-clip: padding-box;
+}
+html[data-tema="acik"] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 15, 20, 0.3);
+  background-clip: padding-box;
+}
+
+body {
+  background:
+    radial-gradient(1100px 700px at 85% -10%, color-mix(in srgb, var(--color-aksiyon) 5%, transparent), transparent 60%),
+    radial-gradient(900px 600px at -10% 110%, color-mix(in srgb, var(--color-mor) 4%, transparent), transparent 60%),
+    var(--color-zemin);
+  background-attachment: fixed;
+  color: var(--color-metin);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+/* başlıklar: dengeli satır kırılması */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+/* ——— ışık küreleri (ambient arka plan) ——— */
+.ışık-küre {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  pointer-events: none;
+  will-change: transform;
+}
+.ışık-küre-a {
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-aksiyon) 8%, transparent), transparent 70%);
+}
+.ışık-küre-b {
+  background: radial-gradient(circle, rgba(96, 165, 250, 0.05), transparent 70%);
+}
+.ışık-küre-c {
+  background: radial-gradient(circle, rgba(167, 139, 250, 0.045), transparent 70%);
+}
+
+/* ——— katı, okunaklı yüzey ——— */
+.cam {
+  background: var(--color-cam);
+  border: 1px solid var(--color-cizgi);
+  box-shadow: var(--shadow-parmak);
+}
+.cam-kalın {
+  background: #0e0e13;
+  border: 1px solid var(--color-cizgi-kalem);
+  box-shadow: var(--shadow-yukselt);
+}
+
+/* ince, şık kaydırma çubuğu */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.22);
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::selection {
+  background: color-mix(in srgb, var(--color-aksiyon) 28%, transparent);
+}
+
+/* odak halkası */
+:where(button, a, input, textarea, select):focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--color-aksiyon) 55%, transparent);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* ——— dokunma geri bildirimi (iOS press) ——— */
+.dokun {
+  transition: transform 0.15s var(--ease-akici), background-color 0.2s ease, border-color 0.2s ease;
+}
+.dokun:active {
+  transform: scale(0.96);
+}
+
+/* ——— ayarlar: iOS kaydırıcı ——— */
+.ayar-kaydirici::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #fff;
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 0, 0, 0.15);
+  cursor: grab;
+  transition: transform 0.2s var(--ease-spring);
+}
+.ayar-kaydirici::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+.ayar-kaydirici:active::-webkit-slider-thumb {
+  cursor: grabbing;
+  transform: scale(1.2);
+}
+.ayar-kaydirici::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #fff;
+  border: none;
+  cursor: grab;
+}
+
+/* ——— ayarlar: kod satır sarma ——— */
+html[data-kod-sarma="acik"] pre,
+html[data-kod-sarma="acik"] pre code {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ——— kod vurgulama (hljs github-dark üzerine ince ayar) ——— */
+.hljs { background: transparent; color: #e6edf3; }
+.hljs-keyword, .hljs-selector-tag { color: #ff7b72; }
+.hljs-string, .hljs-regexp { color: #a5d6ff; }
+.hljs-title, .hljs-title.function_ { color: #d2a8ff; }
+.hljs-number, .hljs-literal { color: #79c0ff; }
+.hljs-comment { color: #8b949e; font-style: italic; }
+.hljs-built_in, .hljs-type { color: #ffa657; }
+.hljs-attr, .hljs-property { color: #79c0ff; }
+.hljs-meta { color: #8b949e; }
+
+/* ——— markdown akışı ——— */
+.md { line-height: 1.7; word-break: break-word; }
+.md > :first-child { margin-top: 0; }
+.md > :last-child { margin-bottom: 0; }
+.md h1, .md h2, .md h3, .md h4 {
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  margin: 1.1em 0 0.45em;
+  text-wrap: balance;
+}
+.md h1 { font-size: 1.3em; }
+.md h2 { font-size: 1.15em; }
+.md h3 { font-size: 1.05em; }
+.md p { margin: 0.55em 0; }
+.md ul, .md ol { padding-left: 1.35em; margin: 0.55em 0; }
+.md ul { list-style: disc; }
+.md ol { list-style: decimal; }
+.md li { margin: 0.25em 0; }
+.md li::marker { color: var(--color-soluk); }
+.md strong { font-weight: 620; color: var(--color-metin); }
+.md blockquote {
+  border-left: 3px solid color-mix(in srgb, var(--color-aksiyon) 40%, transparent);
+  padding: 0.1em 0 0.1em 0.95em;
+  color: var(--color-ikincil);
+  margin: 0.7em 0;
+}
+.md hr { border: none; border-top: 1px solid var(--color-cizgi); margin: 1em 0; }
+.md a { color: var(--color-bilgi); text-decoration: none; }
+.md a:hover { text-decoration: underline; }
+.md table {
+  border-collapse: collapse;
+  margin: 0.7em 0;
+  font-size: 0.92em;
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+}
+.md th, .md td { border: 1px solid var(--color-cizgi); padding: 0.4em 0.85em; }
+.md th { background: var(--color-kart2); font-weight: 600; }
+.md tr:nth-child(even) td { background: rgba(255, 255, 255, 0.015); }
+.md code:not(pre code) {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--color-kart2);
+  border: 1px solid var(--color-cizgi);
+  padding: 0.12em 0.4em;
+  border-radius: 6px;
+}
+.md img { max-width: 100%; border-radius: 12px; }
+
+/* akış imleci */
+.imlec::after {
+  content: "▍";
+  color: var(--color-aksiyon);
+  animation: yanip 0.9s steps(2) infinite;
+  margin-left: 1px;
+}
+@keyframes yanip {
+  50% { opacity: 0; }
+}
+
+/* yazıyor noktaları — iOS dalga */
+.yaziyor-nokta {
+  animation: zipla 1.2s var(--ease-akici) infinite;
+}
+.yaziyor-nokta:nth-child(2) { animation-delay: 0.15s; }
+.yaziyor-nokta:nth-child(3) { animation-delay: 0.3s; }
+
+/* hareket azaltma tercihi */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
