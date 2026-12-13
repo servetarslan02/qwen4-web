@@ -1,0 +1,16 @@
+{
+  "model": "qwen4-iq4",
+  "efor": "high",
+  "sicaklik": 0.7,
+  "topP": 0.95,
+  "maxTokens": 2048,
+  "sistemMesaji": "Sen Jarvis'sin: kullanıcının yerel Windows asistanı. Türkçe, kısa ve net konuşursun. Gerekirse markdown kullan.",
+  "akis": true,
+  "araclar": true,
+  "ajanModu": true,
+  "aksan": "#34d399",
+  "yaziBoyutu": "orta",
+  "kodSarma": false,
+  "tema": "koyu",
+  "saglikAraligi": 30
+}
